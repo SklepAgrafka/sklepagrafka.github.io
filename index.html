@@ -70,15 +70,33 @@
   </ol>
 </div></section>
 
-<section class="tint"><div class="wrap split">
-  <div><h2>Odwiedź nas</h2><p class="lead" data-c="address"></p><div class="row"><a class="btn main" data-link="map">Pokaż na mapie</a><a class="btn line" data-link="wa">WhatsApp</a></div></div>
-  <div class="hours card"><h3>Godziny otwarcia</h3><div data-render="hours"></div></div>
+<section class="tint"><div class="wrap">
+  <h2>Opinie klientów</h2>
+  <div class="rating" data-render="rating"></div>
+  <div class="reviews" data-render="reviews"></div>
+  <p style="margin-top:20px"><a class="btn line" data-link="reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="split">
+    <div><h2>Odwiedź nas</h2>
+      <ul class="facts">
+        <li><span>Adres</span><strong data-c="address"></strong></li>
+        <li><span>Telefon</span><strong data-c="telefon"></strong></li>
+        <li><span>Plus code</span><strong data-c="plusCode"></strong></li>
+      </ul>
+      <div class="row"><a class="btn main" data-link="route" target="_blank" rel="noopener">Wyznacz trasę</a><a class="btn line" data-link="tel">Zadzwoń</a><a class="btn line" data-link="wa">WhatsApp</a></div>
+    </div>
+    <div class="hours card"><h3>Godziny otwarcia</h3><div data-render="hours"></div></div>
+  </div>
+  <div class="mapbox" data-render="map"></div>
+  <p class="note">Mapa Google wczytuje się dopiero po kliknięciu przycisku.</p>
 </div></section>
 </main>
 <footer>
   <div class="wrap">
     <div><img src="img/logo-okragle.png" alt="Sklep Agrafka" width="88" height="88" style="margin-bottom:12px"><strong data-c="firma"></strong><br><span data-c="address"></span><br>NIP: <span data-c="nip"></span><br>REGON: <span data-c="regon"></span></div>
-    <div><strong>Kontakt</strong><br>WhatsApp: <span data-c="phone"></span><br>E-mail: <span data-c="email"></span></div>
+    <div><strong>Kontakt</strong><br>Telefon: <span data-c="telefon"></span><br>WhatsApp: <span data-c="phone"></span><br>E-mail: <span data-c="email"></span></div>
     <div><strong>Strona</strong><ul><li><a href="sklep.html">Sklep</a></li><li><a href="druk.html">Druk</a></li><li><a href="druk-3d.html">Druk 3D</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="zamow.html">Zamów i kontakt</a></li></ul></div>
     <div><strong>Informacje</strong><ul><li><a href="regulamin.html">Regulamin</a></li><li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li><li>Strona nie używa plików cookies.</li></ul></div>
     <div class="bottom">© <span data-year></span> Sklep Agrafka, Rzeszów</div>
