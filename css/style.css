@@ -31,10 +31,10 @@ section{padding:64px 0}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .logo{display:flex;align-items:center;gap:12px;color:var(--dark);text-decoration:none;line-height:1.1}
-.logo .pin{width:52px;height:auto;flex:none}
+.logo .pin{width:56px;height:auto;flex:none}
 .logo b{display:block;color:var(--accent);font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .logo small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
-@media(max-width:420px){.logo small{display:none}.logo .pin{width:42px}}
+@media(max-width:420px){.logo{gap:8px}.logo small{display:none}.logo .pin{width:44px;height:auto}}
 .logo img{height:40px;width:auto}
 .menu-btn{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font:600 15px var(--font);color:var(--ink);cursor:pointer}
 nav{margin-left:auto}
@@ -167,7 +167,8 @@ footer .bottom{grid-column:1/-1;border-top:1px solid #444;padding-top:16px;font-
 .lang:hover{border-color:var(--accent)}
 .lang .flag{width:22px;height:auto;border-radius:2px;display:block}
 @media(max-width:1020px){.lang{order:0;margin-left:auto}.menu-btn{margin-left:0}}
-@media(max-width:420px){.logo b{font-size:17px;white-space:nowrap}}
+@media(max-width:420px){.logo b{font-size:17px;white-space:nowrap}header .wrap{gap:10px;padding:0 14px}.lang{padding:0 8px}.menu-btn{padding:0 12px}}
+@media(max-width:380px){.logo b{font-size:15px;letter-spacing:.04em}.lang span{display:none}}
 /* zdjęcie przykładowe */
 .slot .sample{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
 /* opinie */
