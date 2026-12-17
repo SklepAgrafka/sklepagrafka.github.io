@@ -161,3 +161,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 footer .bottom{grid-column:1/-1;border-top:1px solid #444;padding-top:16px;font-size:14px}
 [hidden]{display:none!important}
 .sub{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.steps.en li::before{content:"Step " counter(s)}
+/* przełącznik języka */
+.lang{order:3;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.lang:hover{border-color:var(--accent)}
+.lang .flag{width:22px;height:auto;border-radius:2px;display:block}
+@media(max-width:1020px){.lang{order:0;margin-left:auto}.menu-btn{margin-left:0}}
+@media(max-width:420px){.logo b{font-size:17px;white-space:nowrap}}
