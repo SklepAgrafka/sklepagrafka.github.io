@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zamów wydruk online, odbiór w Rzeszowie – Sklep Agrafka</title>
+<meta name="claude:search" content="Wielostronicowa strona małego sklepu w Rzeszowie: zabawki, artykuły szkolne i papiernicze, podręczniki, druk od A4 do A0 i druk 3D, w tym figurki ze zdjęcia. Strony: start, sklep, druk, druk 3D, galeria zdjęć z filtrami i formularz zamówienia z przesyłaniem plików do odbioru w sklepie. Stonowany, profesjonalny wygląd: grafit, biel i koralowoczerwony akcent.">
+<meta name="description" content="Zamów druk A4–A0, druk 3D lub figurkę ze zdjęcia przez formularz i odbierz w sklepie w Rzeszowie. Kontakt: WhatsApp, e-mail, adres i godziny otwarcia.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://sklepagrafka.github.io/zamow.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Sklep Agrafka">
+<meta property="og:title" content="Zamów wydruk online, odbiór w Rzeszowie – Sklep Agrafka">
+<meta property="og:description" content="Zamów druk A4–A0, druk 3D lub figurkę ze zdjęcia przez formularz i odbierz w sklepie w Rzeszowie. Kontakt: WhatsApp, e-mail, adres i godziny otwarcia.">
+<meta property="og:url" content="https://sklepagrafka.github.io/zamow.html">
+<meta property="og:image" content="https://sklepagrafka.github.io/img/logo-okragle.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo-okragle.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Sklep Agrafka – strona główna">
+      <svg class="pin" viewBox="0 0 72 32" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M9 15h38v10H9a5 5 0 0 1 0-10zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/><path d="M46 12.5h9.5a7.5 7.5 0 0 1 0 15H46zm4 4.2v6.6h5.5a3.3 3.3 0 0 0 0-6.6z"/><path d="M15 15L63 4a1.4 1.4 0 0 1 .8 2.7L22 17z"/></g></svg><span><b>Sklep Agrafka</b><small>Druk · Druk 3D · Artykuły szkolne</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Menu główne"><ul><li><a href="index.html">Start</a></li><li><a href="sklep.html">Sklep</a></li><li><a href="druk.html">Druk</a></li><li><a href="druk-3d.html">Druk 3D</a></li><li><a href="galeria.html">Galeria</a></li><li class="cta"><a href="zamow.html" aria-current="page">Zamów i kontakt</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="page-head"><div class="wrap"><p class="eyebrow">Zamówienia i kontakt</p><h1>Zamów online, odbierz w sklepie</h1><p class="lead">Opisz, czego potrzebujesz, i dołącz plik. Odpiszemy z ceną i terminem. Płacisz przy odbiorze.</p></div></div>
+<section><div class="wrap split" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div>
+<div id="thanks" class="msg ok" hidden style="margin-bottom:20px">Dziękujemy! Zamówienie dotarło. Odpiszemy najszybciej, jak to możliwe.</div>
+<form id="orderForm" method="POST" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_subject" value="Nowe zamówienie ze strony Agrafka">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" id="nextUrl" value="">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div><label for="f-name">Imię i nazwisko</label><input id="f-name" name="Imie" required autocomplete="name"></div>
+  <div><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+  <div><label for="f-phone">Telefon <small>(opcjonalnie)</small></label><input id="f-phone" name="Telefon" type="tel" autocomplete="tel"></div>
+  <div><label for="f-type">Czego dotyczy</label>
+    <select id="f-type" name="Rodzaj">
+      <option value="druk">Druk papierowy (A4–A0)</option>
+      <option value="stl">Druk 3D z mojego pliku (STL/3MF/OBJ)</option>
+      <option value="figurka">Figurka 3D ze zdjęcia</option>
+      <option value="pytanie">Pytanie o produkt w sklepie</option>
+    </select></div>
+  <div id="paperOpts" class="full sub">
+    <div><label for="f-format">Format</label><select id="f-format" name="Format"><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option>Inny / nie wiem</option></select></div>
+    <div><label for="f-color">Kolor</label><select id="f-color" name="Kolor"><option>Kolor</option><option>Czarno-biały</option></select></div>
+    <div><label for="f-qty">Ilość kopii</label><input id="f-qty" name="Ilosc" type="number" min="1" value="1" inputmode="numeric"></div>
+  </div>
+  <div id="figOpts" class="full" hidden><label>Rodzaj figurki</label>
+    <div class="radios">
+      <label><input type="radio" name="Figurka" value="Cała postać" id="fig-full" checked> Cała postać</label>
+      <label><input type="radio" name="Figurka" value="Popiersie" id="fig-bust"> Popiersie</label>
+      <label><input type="radio" name="Figurka" value="Zwierzak / przedmiot" id="fig-pet"> Zwierzak lub przedmiot</label>
+    </div></div>
+  <div class="full"><label for="f-msg">Wiadomość</label><textarea id="f-msg" name="Wiadomosc" required placeholder="Np. 3 plakaty A2 w kolorze na piątek albo figurka mojego psa, ok. 10 cm wysokości."></textarea></div>
+  <div class="full"><label for="f-file">Pliki <small>(JPG, PNG, PDF, STL, 3MF, OBJ; razem do 10 MB)</small></label>
+    <input id="f-file" name="attachment" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.pdf,.stl,.3mf,.obj">
+    <p class="hint" id="fileInfo">Większy plik? Wrzuć go na WeTransfer lub Google Drive i wklej link poniżej.</p></div>
+  <div class="full"><label for="f-link">Link do pliku <small>(opcjonalnie)</small></label><input id="f-link" name="Link" type="url" placeholder="https://we.tl/... lub https://drive.google.com/..."></div>
+  <div class="full"><label>Odbiór</label>
+    <div class="radios">
+      <label><input type="radio" name="Odbior" value="Odbiór w sklepie" id="d-shop" checked> Odbiór w sklepie</label>
+      <label><input type="radio" name="Odbior" value="Wysyłka (do ustalenia)" id="d-ship"> Wysyłka, do ustalenia</label>
+    </div></div>
+  <div class="full check"><label><input type="checkbox" id="f-rodo" name="Regulamin i polityka prywatnosci" value="Zaakceptowano" required> <span>Zapoznałem/am się z <a href="regulamin.html">Regulaminem</a> i <a href="polityka-prywatnosci.html">Polityką prywatności</a>. Wiem, że moje dane i pliki zostaną użyte do przygotowania wyceny i realizacji zamówienia.</span></label></div>
+  <div class="full check"><label><input type="checkbox" id="f-prawa" name="Oswiadczenie o prawach do plikow" value="Tak" required> <span>Oświadczam, że mam prawa do przesłanych zdjęć i modeli, a osoby widoczne na zdjęciach zgadzają się na wykonanie ich figurki.</span></label></div>
+  <div class="full" id="formMsg" role="status"></div>
+  <div class="full"><button class="btn main" type="submit">Wyślij zamówienie</button></div>
+</form></div>
+  <aside class="contact-list">
+    <div class="card"><span>WhatsApp</span><strong data-c="phone"></strong><a class="btn main" data-link="wa" style="margin-top:10px">Napisz na WhatsApp</a></div>
+    <div class="card"><span>E-mail</span><strong data-c="email"></strong><a class="btn line" data-link="mail" style="margin-top:10px">Wyślij e-mail</a></div>
+    <div class="card"><span>Adres</span><strong data-c="address"></strong><a class="btn line" data-link="map" style="margin-top:10px">Pokaż na mapie</a></div>
+    <div class="card hours"><span>Godziny otwarcia</span><div data-render="hours"></div></div>
+  </aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo-okragle.png" alt="Sklep Agrafka" width="88" height="88" style="margin-bottom:12px"><strong data-c="firma"></strong><br><span data-c="address"></span><br>NIP: <span data-c="nip"></span><br>REGON: <span data-c="regon"></span></div>
+    <div><strong>Kontakt</strong><br>WhatsApp: <span data-c="phone"></span><br>E-mail: <span data-c="email"></span></div>
+    <div><strong>Strona</strong><ul><li><a href="sklep.html">Sklep</a></li><li><a href="druk.html">Druk</a></li><li><a href="druk-3d.html">Druk 3D</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="zamow.html">Zamów i kontakt</a></li></ul></div>
+    <div><strong>Informacje</strong><ul><li><a href="regulamin.html">Regulamin</a></li><li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li><li>Strona nie używa plików cookies.</li></ul></div>
+    <div class="bottom">© <span data-year></span> Sklep Agrafka, Rzeszów</div>
+  </div>
+</footer>
+<script src="js/ustawienia.js"></script>
+<script src="js/strona.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
