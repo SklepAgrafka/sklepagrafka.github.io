@@ -44,6 +44,16 @@
   // adres złożony z części
   SKLEP.address = [SKLEP.ulica, SKLEP.kodPocztowy].some(missing) ? T.noAddress : `${SKLEP.ulica}, ${SKLEP.kodPocztowy} ${SKLEP.miasto}`;
 
+  // pusty REGON: usuń go razem z etykietą
+  if (!SKLEP.regon) document.querySelectorAll("[data-c=regon]").forEach(el => {
+    const t = el.previousSibling;
+    if (t && t.nodeType === 3) {
+      t.textContent = t.textContent.replace(/,?\s*REGON:?\s*$/, "");
+      if (!t.textContent.trim() && t.previousSibling?.nodeName === "BR") t.previousSibling.remove();
+    }
+    el.remove();
+  });
+
   // dane sklepu w tekście
   document.querySelectorAll("[data-c]").forEach(el => {
     const k = el.dataset.c, v = k === "phone" ? SKLEP.whatsapp : k === "plusCode" ? SKLEP.mapa?.plusCode : SKLEP[k];

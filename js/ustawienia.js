@@ -7,9 +7,10 @@
 const SKLEP = {
   nazwa: "Sklep Agrafka",
   // pełna nazwa firmy, jak w CEIDG, np. "Agrafka Anna Kowalska"
-  firma: "UZUPEŁNIJ: pełna nazwa firmy",
-  nip: "UZUPEŁNIJ: NIP",
-  regon: "UZUPEŁNIJ: REGON",
+  firma: "P.H.U. Renata i Andrzej Machaj",
+  nip: "867-133-70-21",
+  // REGON nie jest wymagany; puste = nie pokazuje się na stronie
+  regon: "",
   email: "agrafkazalesie@gmail.com",
   // numer telefonu z kierunkowym 48, bez spacji i plusa (z Map Google)
   telefon: "48510076360",
