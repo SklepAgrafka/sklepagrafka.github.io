@@ -4,6 +4,34 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const missing = s => /^UZUPEŁNIJ/.test(s);
   const show = s => missing(s) ? `<span class="todo">${esc(s)}</span>` : esc(s);
+  // język strony: pl albo en (angielskie teksty są w js/ustawienia-en.js)
+  const EN = document.documentElement.lang === "en" && typeof SKLEP_EN !== "undefined";
+  const ROOT = document.documentElement.lang === "en" ? "../" : "";
+  const T = EN ? {
+    photo: "Photo coming soon", enlarge: "Enlarge: ", all: "All", closed: "closed", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
+    wa: "Hello, I'm writing from the " + SKLEP.nazwa + " website.",
+    badType: n => `The file "${n}" has an unsupported format. Allowed: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.`,
+    tooBig: mb => `Your files add up to ${mb} MB and the limit is 10 MB. Upload them to WeTransfer or Google Drive and paste the link below.`,
+    picked: (n, mb) => `${n} file(s) selected, ${mb} MB in total.`,
+    checks: "Please tick both statements below the form.", fill: f => "Please fill in: " + f + ".",
+    badAny: "One of the files has an unsupported format. Allowed: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.",
+    bigAny: "The files are larger than 10 MB. Remove them and paste a WeTransfer or Google Drive link instead.",
+    preview: "This is a preview: the form starts sending messages once the FormSubmit address is entered in the settings file."
+  } : {
+    photo: "Miejsce na zdjęcie", enlarge: "Powiększ: ", all: "Wszystkie", closed: "nieczynne", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
+    wa: "Dzień dobry, piszę ze strony " + SKLEP.nazwa + ".",
+    badType: n => `Plik „${n}” ma nieobsługiwany format. Dozwolone: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.`,
+    tooBig: mb => `Pliki mają razem ${mb} MB, a limit to 10 MB. Wrzuć je na WeTransfer lub Google Drive i wklej link poniżej.`,
+    picked: (n, mb) => `Wybrano plików: ${n}, razem ${mb} MB.`,
+    checks: "Zaznacz oba oświadczenia pod formularzem.", fill: f => "Uzupełnij pole: " + f + ".",
+    badAny: "Jeden z plików ma nieobsługiwany format. Dozwolone: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.",
+    bigAny: "Pliki przekraczają 10 MB. Usuń je i wklej link do WeTransfer lub Google Drive.",
+    preview: "To jest podgląd strony: formularz zacznie wysyłać wiadomości po wpisaniu adresu FormSubmit w pliku ustawień."
+  };
+  const dayName = d => EN ? (SKLEP_EN.dni[d] || d) : d;
+  const hourText = h => /^nieczynne$/i.test(h) ? T.closed : h;
+  const caption = (g, i) => EN ? (SKLEP_EN.galeria[i] || g.opis) : g.opis;
+  const catName = c => (EN ? SKLEP_EN.kategorieGalerii : SKLEP.kategorieGalerii)[c] || c;
   const photoIcon = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
 
 
@@ -12,7 +40,7 @@
   btn?.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
 
   // adres złożony z części
-  SKLEP.address = [SKLEP.ulica, SKLEP.kodPocztowy].some(missing) ? "UZUPEŁNIJ: adres w ustawieniach" : `${SKLEP.ulica}, ${SKLEP.kodPocztowy} ${SKLEP.miasto}`;
+  SKLEP.address = [SKLEP.ulica, SKLEP.kodPocztowy].some(missing) ? T.noAddress : `${SKLEP.ulica}, ${SKLEP.kodPocztowy} ${SKLEP.miasto}`;
 
   // dane sklepu w tekście
   document.querySelectorAll("[data-c]").forEach(el => {
@@ -23,7 +51,7 @@
 
   // linki kontaktowe
   const links = {
-    wa: missing(SKLEP.whatsapp) ? null : "https://wa.me/" + SKLEP.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Dzień dobry, piszę ze strony " + SKLEP.nazwa + "."),
+    wa: missing(SKLEP.whatsapp) ? null : "https://wa.me/" + SKLEP.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(T.wa),
     mail: missing(SKLEP.email) ? null : "mailto:" + SKLEP.email,
     map: missing(SKLEP.address) ? null : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SKLEP.address)
   };
@@ -32,17 +60,17 @@
   // tabele i listy
   const put = (sel, html) => document.querySelectorAll(sel).forEach(el => el.innerHTML = html);
   put("[data-render=prices]", SKLEP.prices.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${show(r[2])}</td><td>${show(r[3])}</td></tr>`).join(""));
-  put("[data-render=printNote]", esc(SKLEP.printNote));
-  put("[data-render=hours]", SKLEP.hours.map(([d, h]) => `<div><span>${esc(d)}</span><strong>${show(h)}</strong></div>`).join(""));
-  put("[data-render=categories]", SKLEP.categories.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join(""));
+  put("[data-render=printNote]", esc(EN ? SKLEP_EN.printNote : SKLEP.printNote));
+  put("[data-render=hours]", SKLEP.hours.map(([d, h]) => `<div><span>${esc(dayName(d))}</span><strong>${show(hourText(h))}</strong></div>`).join(""));
+  put("[data-render=categories]", (EN ? SKLEP_EN.categories : SKLEP.categories).map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join(""));
 
   // galeria
   const tile = (g, i) => {
-    const cat = SKLEP.kategorieGalerii[g.kategoria] || "";
+    const c = caption(g, i);
     const inner = g.plik
-      ? `<button class="open" type="button" data-i="${i}" aria-label="Powiększ: ${esc(g.opis)}"><div class="slot"><img src="${esc(g.plik)}" alt="${esc(g.opis)}" loading="lazy"></div></button>`
-      : `<div class="slot"><div class="ph">${photoIcon}<span>Miejsce na zdjęcie</span><strong>${esc(g.opis)}</strong></div></div>`;
-    return `<figure data-cat="${esc(g.kategoria)}">${inner}<figcaption>${esc(g.opis)}</figcaption></figure>`;
+      ? `<button class="open" type="button" data-i="${i}" aria-label="${esc(T.enlarge + c)}"><div class="slot"><img src="${esc(ROOT + g.plik)}" alt="${esc(c)}" loading="lazy"></div></button>`
+      : `<div class="slot"><div class="ph">${photoIcon}<span>${esc(T.photo)}</span><strong>${esc(c)}</strong></div></div>`;
+    return `<figure data-cat="${esc(g.kategoria)}">${inner}<figcaption>${esc(c)}</figcaption></figure>`;
   };
   document.querySelectorAll("[data-render=gallery]").forEach(el => {
     const lim = +el.dataset.limit || SKLEP.galeria.length, only = el.dataset.only;
@@ -51,8 +79,8 @@
   const filters = $("filters");
   if (filters) {
     const used = [...new Set(SKLEP.galeria.map(g => g.kategoria))];
-    filters.innerHTML = `<button type="button" data-f="" aria-pressed="true">Wszystkie</button>` +
-      used.map(c => `<button type="button" data-f="${esc(c)}" aria-pressed="false">${esc(SKLEP.kategorieGalerii[c] || c)}</button>`).join("");
+    filters.innerHTML = `<button type="button" data-f="" aria-pressed="true">${esc(T.all)}</button>` +
+      used.map(c => `<button type="button" data-f="${esc(c)}" aria-pressed="false">${esc(catName(c))}</button>`).join("");
     filters.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -62,8 +90,8 @@
   const box = $("lightbox");
   document.addEventListener("click", e => {
     const b = e.target.closest("button.open"); if (!b || !box) return;
-    const g = SKLEP.galeria[+b.dataset.i];
-    box.querySelector("img").src = g.plik; box.querySelector("img").alt = g.opis; box.querySelector("p").textContent = g.opis;
+    const i = +b.dataset.i, g = SKLEP.galeria[i], c = caption(g, i);
+    box.querySelector("img").src = ROOT + g.plik; box.querySelector("img").alt = c; box.querySelector("p").textContent = c;
     box.showModal ? box.showModal() : box.setAttribute("open", "");
   });
   box?.querySelector(".x").addEventListener("click", () => box.close());
@@ -84,10 +112,9 @@
     const total = () => files().reduce((s, f) => s + f.size, 0);
     const defHint = $("fileInfo").textContent;
     $("f-file").addEventListener("change", () => {
-      const w = badFile(), mb = (total() / 1048576).toFixed(1).replace(".", ",");
-      $("fileInfo").textContent = w ? `Plik „${w.name}” ma nieobsługiwany format. Dozwolone: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.`
-        : total() > LIMIT ? `Pliki mają razem ${mb} MB, a limit to 10 MB. Wrzuć je na WeTransfer lub Google Drive i wklej link poniżej.`
-        : files().length ? `Wybrano plików: ${files().length}, razem ${mb} MB.` : defHint;
+      const w = badFile(), mb = (total() / 1048576).toFixed(1);
+      const mbs = EN ? mb : mb.replace(".", ",");
+      $("fileInfo").textContent = w ? T.badType(w.name) : total() > LIMIT ? T.tooBig(mbs) : files().length ? T.picked(files().length, mbs) : defHint;
     });
 
     const ready = /^https:\/\/formsubmit\.co\//.test(SKLEP.formAction);
@@ -99,10 +126,10 @@
       msg.className = "full"; msg.textContent = "";
       const bad = [...form.querySelectorAll("[required]")].find(el => el.type === "checkbox" ? !el.checked : !el.value.trim() || !el.checkValidity());
       let err = "", preview = false;
-      if (bad) err = bad.type === "checkbox" ? "Zaznacz oba oświadczenia pod formularzem." : "Uzupełnij pole: " + (bad.labels[0]?.textContent.trim() || "wymagane") + ".";
-      else if (badFile()) err = "Jeden z plików ma nieobsługiwany format. Dozwolone: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.";
-      else if (total() > LIMIT) err = "Pliki przekraczają 10 MB. Usuń je i wklej link do WeTransfer lub Google Drive.";
-      else if (!ready) { preview = true; err = "To jest podgląd strony: formularz zacznie wysyłać wiadomości po wpisaniu adresu FormSubmit w pliku ustawień."; }
+      if (bad) err = bad.type === "checkbox" ? T.checks : T.fill(bad.labels[0]?.textContent.trim() || "");
+      else if (badFile()) err = T.badAny;
+      else if (total() > LIMIT) err = T.bigAny;
+      else if (!ready) { preview = true; err = T.preview; }
       if (err) { e.preventDefault(); msg.className = "full msg " + (preview ? "ok" : "err"); msg.textContent = err; if (bad) bad.focus(); }
     });
   }
