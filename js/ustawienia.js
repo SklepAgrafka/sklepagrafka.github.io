@@ -10,22 +10,32 @@ const SKLEP = {
   firma: "UZUPEŁNIJ: pełna nazwa firmy",
   nip: "UZUPEŁNIJ: NIP",
   regon: "UZUPEŁNIJ: REGON",
-  email: "UZUPEŁNIJ: e-mail sklepu",
+  email: "agrafkazalesie@gmail.com",
+  // numer telefonu z kierunkowym 48, bez spacji i plusa (z Map Google)
+  telefon: "48510076360",
   // numer WhatsApp z kierunkowym 48, bez spacji i plusa, np. 48600123456
-  whatsapp: "UZUPEŁNIJ: numer WhatsApp",
+  whatsapp: "48510076360",
   // adres sklepu w trzech częściach (Google pokaże go w wynikach wyszukiwania)
-  ulica: "UZUPEŁNIJ: ulica i numer",
-  kodPocztowy: "UZUPEŁNIJ: 35-000",
+  ulica: "Ignacego Łukasiewicza 88",
+  kodPocztowy: "35-604",
   miasto: "Rzeszów",
+  // położenie sklepu (z Map Google) – do mapy i przycisku "Wyznacz trasę"
+  mapa: {
+    szerokosc: 50.0038827,
+    dlugosc: 22.0289981,
+    plusCode: "223H+HH Rzeszów",
+    link: "https://maps.google.com/?cid=14139364737429673218"
+  },
   // adres formularza z FormSubmit, najlepiej losowy kod: https://formsubmit.co/abc123...
-  formAction: "UZUPEŁNIJ: adres formularza",
+  formAction: "https://formsubmit.co/agrafkazalesie@gmail.com",
   // po ilu dniach od odbioru zamówienia usuwacie zdjęcia i pliki klienta
   dniPrzechowywania: "30",
 
   // godziny: pierwsza kolumna to dni, druga to godziny w formacie 9:00–17:00 (albo "nieczynne")
   hours: [
-    ["Poniedziałek – piątek", "UZUPEŁNIJ: np. 9:00–17:00"],
-    ["Sobota", "UZUPEŁNIJ: np. 9:00–13:00"],
+    ["Poniedziałek – czwartek", "9:00–17:00"],
+    ["Piątek", "9:00–16:00"],
+    ["Sobota", "nieczynne"],
     ["Niedziela", "nieczynne"]
   ],
 
@@ -72,5 +82,21 @@ const SKLEP = {
     sklep: "Sklep",
     drukarki: "Drukarki",
     wydruki: "Wydruki"
+  },
+
+  // zdjęcie zastępcze: pokazuje się w każdej pustej ramce galerii (puste = szara ramka z opisem)
+  zdjecieZastepcze: "img/galeria/example.png",
+
+  /* OPINIE Z GOOGLE – wybrane prawdziwe opinie, przepisane z Map Google.
+     Google nie pozwala ich pobierać automatycznie za darmo, więc nowe dopisujesz ręcznie.
+     ocena i liczba: z Map Google (zaktualizuj od czasu do czasu) */
+  opinie: {
+    ocena: "5,0",
+    liczba: 45,
+    lista: [
+      { autor: "Dani", gwiazdki: 5, tekst: "Uwielbiamy to miejsce. Mają fantastyczny wybór książek dla dzieci, a także mnóstwo fajnych artykułów papierniczych. Nie mieszkamy już w Rzeszowie, ale zawsze, gdy tam jesteśmy, wpadamy i coś kupujemy. Poza tym właściciel udziela świetnych porad na temat literatury dziecięcej. Idealna dziesiątka!" },
+      { autor: "Karol Nycz", gwiazdki: 5, tekst: "Super sklep polecam. Pan wie wszystko co potrzeba. Okładki tylko tutaj kupuje." },
+      { autor: "Agnieszka K", gwiazdki: 5, tekst: "Bardzo polecam, super zaopatrzony sklep, bardzo miła obsługa :)" }
+    ]
   }
 };

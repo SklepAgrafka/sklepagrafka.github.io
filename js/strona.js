@@ -8,7 +8,8 @@
   const EN = document.documentElement.lang === "en" && typeof SKLEP_EN !== "undefined";
   const ROOT = document.documentElement.lang === "en" ? "../" : "";
   const T = EN ? {
-    photo: "Photo coming soon", enlarge: "Enlarge: ", all: "All", closed: "closed", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
+    photo: "Photo coming soon", enlarge: "Enlarge: ", example: "Sample photo", translated: "Translated from Polish",
+    reviews: (r, n) => `${r} out of 5 · ${n} Google reviews`, mapBtn: "Show Google map", mapTitle: "Map: Sklep Agrafka", all: "All", closed: "closed", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
     wa: "Hello, I'm writing from the " + SKLEP.nazwa + " website.",
     badType: n => `The file "${n}" has an unsupported format. Allowed: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.`,
     tooBig: mb => `Your files add up to ${mb} MB and the limit is 10 MB. Upload them to WeTransfer or Google Drive and paste the link below.`,
@@ -18,7 +19,8 @@
     bigAny: "The files are larger than 10 MB. Remove them and paste a WeTransfer or Google Drive link instead.",
     preview: "This is a preview: the form starts sending messages once the FormSubmit address is entered in the settings file."
   } : {
-    photo: "Miejsce na zdjęcie", enlarge: "Powiększ: ", all: "Wszystkie", closed: "nieczynne", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
+    photo: "Miejsce na zdjęcie", enlarge: "Powiększ: ", example: "Zdjęcie przykładowe", translated: "",
+    reviews: (r, n) => `${r} na 5 · ${n} opinii w Google`, mapBtn: "Pokaż mapę Google", mapTitle: "Mapa: Sklep Agrafka", all: "Wszystkie", closed: "nieczynne", noAddress: "UZUPEŁNIJ: adres w ustawieniach",
     wa: "Dzień dobry, piszę ze strony " + SKLEP.nazwa + ".",
     badType: n => `Plik „${n}” ma nieobsługiwany format. Dozwolone: JPG, PNG, WEBP, HEIC, PDF, STL, 3MF, OBJ.`,
     tooBig: mb => `Pliki mają razem ${mb} MB, a limit to 10 MB. Wrzuć je na WeTransfer lub Google Drive i wklej link poniżej.`,
@@ -44,8 +46,9 @@
 
   // dane sklepu w tekście
   document.querySelectorAll("[data-c]").forEach(el => {
-    const k = el.dataset.c, v = k === "phone" ? SKLEP.whatsapp : SKLEP[k];
-    el.innerHTML = k === "phone" && !missing(v) ? esc("+" + v.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4")) : show(v ?? "");
+    const k = el.dataset.c, v = k === "phone" ? SKLEP.whatsapp : k === "plusCode" ? SKLEP.mapa?.plusCode : SKLEP[k];
+    const num = k === "phone" || k === "telefon";
+    el.innerHTML = num && !missing(v ?? "") ? esc("+" + v.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4")) : show(v ?? "");
   });
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
@@ -53,7 +56,10 @@
   const links = {
     wa: missing(SKLEP.whatsapp) ? null : "https://wa.me/" + SKLEP.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(T.wa),
     mail: missing(SKLEP.email) ? null : "mailto:" + SKLEP.email,
-    map: missing(SKLEP.address) ? null : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SKLEP.address)
+    map: SKLEP.mapa?.link || (missing(SKLEP.address) ? null : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SKLEP.address)),
+    route: SKLEP.mapa ? `https://www.google.com/maps/dir/?api=1&destination=${SKLEP.mapa.szerokosc},${SKLEP.mapa.dlugosc}` : null,
+    tel: SKLEP.telefon && !missing(SKLEP.telefon) ? "tel:+" + SKLEP.telefon.replace(/\D/g, "") : null,
+    reviews: SKLEP.mapa?.link || null
   };
   document.querySelectorAll("[data-link]").forEach(a => { const u = links[a.dataset.link]; if (u) a.href = u; else a.removeAttribute("href"); });
 
@@ -67,8 +73,9 @@
   // galeria
   const tile = (g, i) => {
     const c = caption(g, i);
-    const inner = g.plik
-      ? `<button class="open" type="button" data-i="${i}" aria-label="${esc(T.enlarge + c)}"><div class="slot"><img src="${esc(ROOT + g.plik)}" alt="${esc(c)}" loading="lazy"></div></button>`
+    const src = g.plik || SKLEP.zdjecieZastepcze;
+    const inner = src
+      ? `<button class="open" type="button" data-i="${i}" aria-label="${esc(T.enlarge + c)}"><div class="slot"><img src="${esc(ROOT + src)}" alt="${esc(c)}" loading="lazy">${g.plik ? "" : `<span class="sample">${esc(T.example)}</span>`}</div></button>`
       : `<div class="slot"><div class="ph">${photoIcon}<span>${esc(T.photo)}</span><strong>${esc(c)}</strong></div></div>`;
     return `<figure data-cat="${esc(g.kategoria)}">${inner}<figcaption>${esc(c)}</figcaption></figure>`;
   };
@@ -91,11 +98,33 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("button.open"); if (!b || !box) return;
     const i = +b.dataset.i, g = SKLEP.galeria[i], c = caption(g, i);
-    box.querySelector("img").src = ROOT + g.plik; box.querySelector("img").alt = c; box.querySelector("p").textContent = c;
+    box.querySelector("img").src = ROOT + (g.plik || SKLEP.zdjecieZastepcze); box.querySelector("img").alt = c; box.querySelector("p").textContent = c;
     box.showModal ? box.showModal() : box.setAttribute("open", "");
   });
   box?.querySelector(".x").addEventListener("click", () => box.close());
   box?.addEventListener("click", e => { if (e.target === box) box.close(); });
+
+  // opinie z Google (wybrane, wpisane w ustawieniach)
+  const op = SKLEP.opinie;
+  if (op) {
+    const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>';
+    const stars = n => `<span class="stars" role="img" aria-label="${n}/5">${star.repeat(n)}</span>`;
+    put("[data-render=rating]", `${stars(5)}<strong>${esc(T.reviews(EN ? op.ocena.replace(",", ".") : op.ocena, op.liczba))}</strong>`);
+    put("[data-render=reviews]", op.lista.map((r, i) => {
+      const txt = EN && SKLEP_EN.opinie?.[i] ? SKLEP_EN.opinie[i] : r.tekst;
+      return `<figure class="review">${stars(r.gwiazdki || 5)}<blockquote>${esc(txt)}</blockquote><figcaption>${esc(r.autor)} · Google${EN && SKLEP_EN.opinie?.[i] ? " · " + esc(T.translated) : ""}</figcaption></figure>`;
+    }).join(""));
+  }
+
+  // mapa Google ładowana dopiero po kliknięciu (bez kliknięcia nic nie łączy się z Google)
+  document.querySelectorAll("[data-render=map]").forEach(box => {
+    if (!SKLEP.mapa) return;
+    box.innerHTML = `<button type="button" class="btn line">${esc(T.mapBtn)}</button>`;
+    box.querySelector("button").addEventListener("click", () => {
+      const q = encodeURIComponent(SKLEP.nazwa + ", " + SKLEP.address);
+      box.innerHTML = `<iframe title="${esc(T.mapTitle)}" src="https://www.google.com/maps?q=${q}&ll=${SKLEP.mapa.szerokosc},${SKLEP.mapa.dlugosc}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    });
+  });
 
   // formularz zamówienia
   const form = $("orderForm");
@@ -136,7 +165,7 @@
 
   // dane firmy dla Google (dane strukturalne), tylko na stronie głównej i tylko gdy adres jest wpisany
   if (document.body.dataset.page === "start" && !missing(SKLEP.address)) {
-    const days = { "poniedziałek – piątek": "Mo-Fr", "poniedziałek – sobota": "Mo-Sa", "poniedziałek": "Mo", "wtorek": "Tu", "środa": "We", "czwartek": "Th", "piątek": "Fr", "sobota": "Sa", "niedziela": "Su" };
+    const days = { "poniedziałek – piątek": "Mo-Fr", "poniedziałek – czwartek": "Mo-Th", "poniedziałek – sobota": "Mo-Sa", "poniedziałek": "Mo", "wtorek": "Tu", "środa": "We", "czwartek": "Th", "piątek": "Fr", "sobota": "Sa", "niedziela": "Su" };
     const opening = SKLEP.hours.map(([d, h]) => {
       const k = days[d.toLowerCase().replace(/\s*[–-]\s*/, " – ")], m = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(h);
       return k && m ? `${k} ${m[1].padStart(2, "0")}:${m[2]}-${m[3].padStart(2, "0")}:${m[4]}` : null;
@@ -149,7 +178,9 @@
       address: { "@type": "PostalAddress", streetAddress: SKLEP.ulica, postalCode: SKLEP.kodPocztowy, addressLocality: SKLEP.miasto, addressCountry: "PL" },
       areaServed: SKLEP.miasto
     };
-    if (!missing(SKLEP.whatsapp)) ld.telephone = "+" + SKLEP.whatsapp.replace(/\D/g, "");
+    if (SKLEP.telefon && !missing(SKLEP.telefon)) ld.telephone = "+" + SKLEP.telefon.replace(/\D/g, "");
+    else if (!missing(SKLEP.whatsapp)) ld.telephone = "+" + SKLEP.whatsapp.replace(/\D/g, "");
+    if (SKLEP.mapa) { ld.geo = { "@type": "GeoCoordinates", latitude: SKLEP.mapa.szerokosc, longitude: SKLEP.mapa.dlugosc }; ld.hasMap = SKLEP.mapa.link; }
     if (!missing(SKLEP.email)) ld.email = SKLEP.email;
     if (opening.length) ld.openingHours = opening;
     const sc = document.createElement("script");

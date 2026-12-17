@@ -8,6 +8,8 @@ const SKLEP_EN = {
   // day names from the "hours" list in ustawienia.js -> English
   dni: {
     "Poniedziałek – piątek": "Monday – Friday",
+    "Poniedziałek – czwartek": "Monday – Thursday",
+    "Piątek": "Friday",
     "Poniedziałek – sobota": "Monday – Saturday",
     "Sobota": "Saturday",
     "Niedziela": "Sunday"
@@ -41,5 +43,11 @@ const SKLEP_EN = {
     sklep: "Shop",
     drukarki: "Printers",
     wydruki: "Paper prints"
-  }
+  },
+  // English translations of the reviews in ustawienia.js, same order
+  opinie: [
+    "We love this place. They have a fantastic selection of children's books and lots of nice stationery. We don't live in Rzeszów any more, but whenever we're there we drop in and buy something. The owner also gives great advice on children's books. A perfect ten!",
+    "Great shop, I recommend it. The gentleman here knows everything you need. This is the only place I buy book covers.",
+    "Highly recommended, a very well-stocked shop and very friendly service :)"
+  ]
 };
